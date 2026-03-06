@@ -2,7 +2,7 @@
 name = "seller-simple-agent"
 version = "0.1.0"
 description = "Data selling agent with x402 payment-protected tools"
-package-mode = false
+packages = [{ include = "src" }]
 
 [tool.poetry.dependencies]
 python = "^3.10"

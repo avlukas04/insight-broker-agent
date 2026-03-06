@@ -5,7 +5,7 @@ Thin HTTP wrapper around the Strands agent. Payment protection is handled
 entirely by @requires_payment on the tools — no FastAPI middleware needed.
 
 Usage:
-    poetry run agent
+    poetry run python -m src.agent
 """
 
 import base64

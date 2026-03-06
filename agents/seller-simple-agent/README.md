@@ -37,13 +37,13 @@ cp .env.example .env
 # Edit .env with your credentials
 
 # Option 1: Run as FastAPI server (x402 protected HTTP endpoints)
-poetry run agent
+poetry run python -m src.agent
 
 # Option 2: Run Strands agent directly (for testing tools)
-poetry run demo
+poetry run python -m src.demo
 
 # Option 3: Test with client
-poetry run client
+poetry run python -m src.client
 ```
 
 ## How It Works
@@ -91,7 +91,7 @@ poetry run client
 Run the agent as a FastAPI server. Payment protection is handled by `@requires_payment` on each Strands tool — the server is a thin HTTP wrapper. Uses OpenAI for LLM inference.
 
 ```bash
-poetry run agent   # Starts FastAPI on http://localhost:3000
+poetry run python -m src.agent   # Starts FastAPI on http://localhost:3000
 ```
 
 ### AWS (AgentCore + Bedrock)
@@ -103,7 +103,7 @@ Deploy the A2A server to AgentCore for production use with header remapping and 
 poetry install -E agentcore
 
 # Local test (AgentCore-compatible mode)
-poetry run agent-a2a-agentcore
+poetry run python -m src.agent_a2a_agentcore
 
 # Deploy to AgentCore
 agentcore init    # Interactive setup (entry point: src/agent_a2a_agentcore.py)
@@ -240,7 +240,7 @@ Run the seller as an A2A-compliant agent with standard agent card discovery and 
 ### Start in A2A Mode
 
 ```bash
-poetry run agent-a2a   # Starts A2A server on http://localhost:9000
+poetry run python -m src.agent_a2a   # Starts A2A server on http://localhost:9000
 ```
 
 ### CLI Flags
@@ -267,7 +267,7 @@ curl -s http://localhost:9000/.well-known/agent.json | python3 -m json.tool
 
 ### How A2A Differs from HTTP Mode
 
-| Aspect | HTTP Mode (`poetry run agent`) | A2A Mode (`poetry run agent-a2a`) |
+| Aspect | HTTP Mode (`poetry run python -m src.agent`) | A2A Mode (`poetry run python -m src.agent_a2a`) |
 |--------|-------------------------------|----------------------------------|
 | Discovery | `GET /pricing` (custom) | `/.well-known/agent.json` (standard) |
 | Communication | REST `POST /data` | A2A JSON-RPC messages |
